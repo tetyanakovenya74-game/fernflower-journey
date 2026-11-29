@@ -1057,3 +1057,523 @@ body {
         height: 85px;
     }
 }
+/* =================================
+   НАРОДЖЕННЯ КВІТКИ ПАПОРОТІ
+================================= */
+
+.flower-scene {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(20, 48, 42, 0.65),
+            rgba(2, 8, 10, 0.98)
+        ),
+        url("forest.png");
+
+    background-size: cover;
+    background-position: center;
+
+    isolation: isolate;
+}
+
+/* Квітка */
+
+#flowerImage {
+    position: relative;
+    z-index: 2;
+
+    width: auto;
+    height: 70vh;
+    max-width: 88vw;
+    max-height: 80vh;
+
+    object-fit: contain;
+
+    opacity: 0;
+
+    filter:
+        drop-shadow(0 0 18px rgba(220, 210, 150, 0.12));
+
+    transform-origin: center center;
+}
+
+/* Поступове проявлення */
+
+.flower-appearing {
+    animation:
+        flowerReveal 2s ease-out forwards,
+        flowerBreathing 6s ease-in-out 2s infinite;
+}
+
+/* Дихання */
+
+.flower-breathing {
+    animation:
+        flowerReveal 2s ease-out forwards,
+        flowerBreathing 6s ease-in-out 2s infinite;
+}
+
+@keyframes flowerReveal {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.72);
+        filter: blur(18px);
+    }
+
+    45% {
+        opacity: 0.55;
+        filter: blur(5px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes flowerBreathing {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.035);
+    }
+}
+
+/* Шар ефектів */
+
+.flower-effects {
+    position: absolute;
+    inset: 0;
+
+    z-index: 3;
+
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* М'яке світіння Енергії */
+
+.flower-effect-1 {
+    animation: energyPulse 4s ease-in-out infinite;
+}
+
+@keyframes energyPulse {
+
+    0%, 100% {
+        box-shadow: inset 0 0 0 transparent;
+    }
+
+    50% {
+        box-shadow:
+            inset 0 0 100px rgba(240, 220, 130, 0.10);
+    }
+}
+
+/* Туман Інтуїції */
+
+.flower-effect-2::before {
+    content: "";
+
+    position: absolute;
+    inset: -20%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(190, 210, 210, 0.13),
+            transparent 65%
+        );
+
+    filter: blur(35px);
+
+    animation: intuitionMist 10s ease-in-out infinite alternate;
+}
+
+@keyframes intuitionMist {
+
+    0% {
+        transform: translate(-8%, 4%);
+        opacity: 0.3;
+    }
+
+    100% {
+        transform: translate(8%, -5%);
+        opacity: 0.85;
+    }
+}
+
+/* Світлова стежка Віри */
+
+.flower-effect-3::before {
+    content: "";
+
+    position: absolute;
+
+    width: 4px;
+    height: 45%;
+
+    left: 50%;
+    bottom: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            transparent,
+            rgba(255, 240, 180, 0.55),
+            transparent
+        );
+
+    filter: blur(6px);
+
+    animation: faithPath 5s ease-in-out infinite;
+}
+
+@keyframes faithPath {
+
+    0%, 100% {
+        opacity: 0.2;
+        transform: scaleY(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+/* Оновлення */
+
+.flower-effect-4 {
+    animation: renewalColor 8s ease-in-out infinite alternate;
+}
+
+@keyframes renewalColor {
+
+    0% {
+        filter: hue-rotate(0deg) saturate(0.75);
+    }
+
+    100% {
+        filter: hue-rotate(12deg) saturate(1.3);
+    }
+}
+
+/* Захисна оболонка */
+
+.flower-effect-5::before {
+    content: "";
+
+    position: absolute;
+
+    width: 75vw;
+    height: 75vw;
+    max-height: 80vh;
+    max-width: 80vh;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(220, 235, 200, 0.18);
+
+    box-shadow:
+        0 0 25px rgba(220, 235, 200, 0.08),
+        inset 0 0 30px rgba(220, 235, 200, 0.08);
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    animation: protection 6s ease-in-out infinite;
+}
+
+@keyframes protection {
+
+    0%, 100% {
+        opacity: 0.35;
+        transform: translate(-50%, -50%) scale(0.92);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.05);
+    }
+}
+
+/* Візія */
+
+.flower-effect-6::before {
+    content: "";
+
+    position: absolute;
+
+    width: 40vw;
+    height: 40vw;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(240, 230, 180, 0.25);
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    animation: visionSphere 7s ease-in-out infinite;
+}
+
+@keyframes visionSphere {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3);
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.8);
+    }
+}
+
+/* Творчість */
+
+.flower-effect-7::before {
+    content: "✧  ·  ✦  ·  ✧";
+
+    position: absolute;
+
+    width: 100%;
+
+    top: 50%;
+    left: 0;
+
+    text-align: center;
+
+    color: rgba(255, 235, 180, 0.7);
+
+    font-size: 30px;
+
+    letter-spacing: 20px;
+
+    animation: creativity 8s ease-in-out infinite;
+}
+
+@keyframes creativity {
+
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.6);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: translateY(-30px) scale(1.2);
+    }
+}
+
+/* Час */
+
+.flower-effect-8::before {
+    content: "";
+
+    position: absolute;
+
+    width: 65vw;
+    height: 65vw;
+
+    border: 1px solid rgba(230, 220, 180, 0.15);
+
+    border-radius: 50%;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    animation: timeSpiral 12s ease-in-out infinite;
+}
+
+@keyframes timeSpiral {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.5) rotate(0deg);
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4) rotate(180deg);
+    }
+}
+
+/* Радість */
+
+.flower-effect-9 {
+    animation: joyFlash 5s ease-in-out infinite;
+}
+
+@keyframes joyFlash {
+
+    0%, 100% {
+        filter: brightness(1);
+    }
+
+    15% {
+        filter: brightness(1.15);
+    }
+
+    20% {
+        filter: brightness(1);
+    }
+
+    65% {
+        filter: brightness(1.2);
+    }
+
+    70% {
+        filter: brightness(1);
+    }
+}
+
+/* Зв'язок */
+
+.flower-effect-10::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 30%,
+            rgba(220, 230, 190, 0.08) 70%,
+            transparent
+        );
+
+    animation: connection 7s ease-in-out infinite;
+}
+
+@keyframes connection {
+
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Світло */
+
+.flower-effect-11::before {
+    content: "";
+
+    position: absolute;
+
+    width: 5px;
+    height: 30vh;
+
+    left: 50%;
+    top: 50%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent,
+            rgba(255, 245, 200, 0.55),
+            transparent
+        );
+
+    filter: blur(8px);
+
+    transform: translate(-50%, -50%);
+
+    animation: lightExpansion 6s ease-in-out infinite;
+}
+
+@keyframes lightExpansion {
+
+    0%, 100% {
+        height: 10vh;
+        opacity: 0.3;
+    }
+
+    50% {
+        height: 80vh;
+        opacity: 1;
+    }
+}
+
+/* Натхнення */
+
+.flower-effect-12::before {
+    content: "✦  ·  ✧  ·  ✦  ·  ✧";
+
+    position: absolute;
+
+    left: 0;
+    width: 100%;
+
+    bottom: 15%;
+
+    text-align: center;
+
+    color: rgba(255, 220, 140, 0.75);
+
+    font-size: 22px;
+
+    letter-spacing: 12px;
+
+    animation: inspiration 6s ease-in-out infinite;
+}
+
+@keyframes inspiration {
+
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-35vh);
+    }
+}
+
+/* Мобільні пристрої */
+
+@media (max-width: 600px) {
+
+    #flowerImage {
+        height: 70vh;
+        max-width: 94vw;
+    }
+
+}
