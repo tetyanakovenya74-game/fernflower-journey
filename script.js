@@ -421,6 +421,10 @@ enterForestButton.addEventListener("click", () => {
 
 // Набори квіток відповідно до відповідей
 
+/* =================================
+   ВИБІР І ПОЯВА КВІТКИ
+================================= */
+
 const flowersByAnswer = {
     "1": [1, 2, 3, 5, 6, 8, 9, 10],
     "2": [1, 4, 7, 9, 10, 12],
@@ -429,81 +433,65 @@ const flowersByAnswer = {
     "5": [2, 4, 7, 10, 11, 12]
 };
 
-const chooseFlowerButton =
-    document.getElementById("chooseFlowerButton");
-
-const flowerScene =
-    document.getElementById("flowerScene");
-
-const flowerImage =
-    document.getElementById("flowerImage");
+const chooseFlowerButton = document.getElementById("chooseFlowerButton");
+const flowerScene = document.getElementById("flowerScene");
+const flowerImage = document.getElementById("flowerImage");
+const flowerEffects = document.getElementById("flowerEffects");
 
 let flowerChosen = false;
 
-
-// Поява квітки після натискання кнопки
-
 chooseFlowerButton.addEventListener("click", () => {
 
-    // Одна квітка за одну мандрівку
-    if (flowerChosen || !selectedAnswer) {
-        return;
-    }
+    if (flowerChosen || !selectedAnswer) return;
 
     flowerChosen = true;
 
-    // Беремо відповідний набір
-    const availableFlowers =
-        flowersByAnswer[selectedAnswer];
+    /* Обираємо випадкову квітку з відповідного набору */
+    const availableFlowers = flowersByAnswer[selectedAnswer];
 
-    // Випадково обираємо одну квітку
-    const randomIndex =
-        Math.floor(Math.random() * availableFlowers.length);
+    const randomIndex = Math.floor(Math.random() * availableFlowers.length);
 
-    const flowerNumber =
-        availableFlowers[randomIndex];
+    const flowerNumber = availableFlowers[randomIndex];
 
-    // Формуємо назву файлу: 01.jpg, 02.jpg ... 12.jpg
-    const flowerFile =
-        String(flowerNumber).padStart(2, "0") + ".jpg";
+    const flowerFile = String(flowerNumber).padStart(2, "0") + ".jpg";
 
-
-    // Починаємо фінальну сцену
+    /* Переходимо до фінальної сцени */
     document.getElementById("forestScene").hidden = true;
 
     flowerScene.hidden = false;
 
-    // Гонг звучить на початку появи квітки
+    /* Запускаємо гонг */
     playSound(gongSound);
 
+    /* Очищуємо попередні ефекти */
+    flowerImage.className = "";
+    flowerEffects.className = "flower-effects";
+    flowerEffects.innerHTML = "";
 
-    // Підготовка зображення
-    flowerImage.classList.remove("flower-appearing");
-    flowerImage.dataset.revealed = "false";
+    flowerImage.style.opacity = "0";
 
-    function revealFlower() {
+    /* Додаємо номер обраної квітки */
+    flowerImage.dataset.flower = flowerNumber;
 
-        if (flowerImage.dataset.revealed === "true") {
-            return;
-        }
+    flowerEffects.dataset.flower = flowerNumber;
 
-        flowerImage.dataset.revealed = "true";
+    /* Завантажуємо зображення */
+    flowerImage.onload = () => {
 
-        // Перезапускаємо анімацію появи
-        flowerImage.classList.remove("flower-appearing");
+        flowerImage.className = "flower-appearing flower-breathing";
 
-        void flowerImage.offsetWidth;
+        flowerEffects.classList.add("flower-effect-" + flowerNumber);
 
-        flowerImage.classList.add("flower-appearing");
-    }
+        flowerImage.style.opacity = "";
 
-    flowerImage.onload = revealFlower;
+    };
+
+    flowerImage.onerror = () => {
+
+        console.error("Не вдалося завантажити квітку:", flowerFile);
+
+    };
 
     flowerImage.src = flowerFile;
-
-    // Якщо зображення вже завантажене з кешу
-    if (flowerImage.complete && flowerImage.naturalWidth > 0) {
-        revealFlower();
-    }
 
 });
