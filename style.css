@@ -1986,3 +1986,9 @@ body {
     }
 
 }
+/* Вимикаємо старі незалежні ефекти інтуїції */
+
+.flower-effect-2::before,
+.flower-effect-2::after {
+    content: none !important;
+}
