@@ -1101,8 +1101,11 @@ body {
 
     opacity: 0;
 
-    filter:
-        drop-shadow(0 0 18px rgba(220, 210, 150, 0.12));
+       filter:
+        contrast(1.16)
+        brightness(1.06)
+        saturate(1.12)
+        drop-shadow(0 0 18px rgba(220, 210, 170, 0.22));
 
     transform-origin: center center;
 }
