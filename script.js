@@ -462,6 +462,36 @@ chooseFlowerButton.addEventListener("click", () => {
     flowerEffects.className = "flower-effects";
     flowerEffects.innerHTML = "";
 
+if (flowerNumber === 2) {
+    flowerEffects.innerHTML = `
+        <div class="intuition-water"></div>
+        <div class="intuition-mist intuition-mist-back"></div>
+        <div class="intuition-mist intuition-mist-front"></div>
+        <div class="intuition-light"></div>
+
+        <svg class="intuition-svg" xmlns="http://www.w3.org/2000/svg">
+            <filter id="waterDistortion">
+                <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.012 0.045"
+                    numOctaves="2"
+                    seed="8">
+                    <animate
+                        attributeName="baseFrequency"
+                        dur="8s"
+                        values="0.012 0.045; 0.018 0.07; 0.012 0.045"
+                        repeatCount="indefinite"/>
+                </feTurbulence>
+                <feDisplacementMap
+                    in="SourceGraphic"
+                    scale="22"
+                    xChannelSelector="R"
+                    yChannelSelector="G"/>
+            </filter>
+        </svg>
+    `;
+}
+
     flowerImage.style.opacity = "0";
 
     /* Додаємо номер обраної квітки */
