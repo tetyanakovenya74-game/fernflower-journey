@@ -464,7 +464,7 @@ chooseFlowerButton.addEventListener("click", () => {
 
 if (flowerNumber === 2) {
     flowerEffects.innerHTML = `
-        <div class="intuition-water"></div>
+       
         <div class="intuition-mist intuition-mist-back"></div>
         <div class="intuition-mist intuition-mist-front"></div>
         <div class="intuition-light"></div>
