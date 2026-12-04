@@ -516,33 +516,44 @@ if (flowerNumber === 2) {
                      fill="url(#intuitionGlow)"/>
 
             <!-- Рух світлових відблисків усередині струмка -->
-            <g clip-path="url(#intuitionRiver)">
+       <!-- Рухомі відблиски вздовж справжнього русла -->
 
-                <path class="intuition-river-flow"
-                      d="M390 124
-                         C370 145, 335 153, 300 160
-                         C260 166, 240 174, 225 188
-                         C205 205, 180 216, 145 226
-                         C105 239, 55 250, -10 255"
-                      fill="none"
-                      stroke="url(#riverLight)"
-                      stroke-width="9"
-                      stroke-linecap="round"
-                      stroke-dasharray="2 19"/>
+<path
+    class="intuition-river-flow"
+    pathLength="1"
+    d="
+        M 385 126
+        C 405 143, 420 151, 397 163
+        C 370 174, 335 171, 310 184
+        C 282 198, 270 211, 242 225
+        C 210 242, 175 250, 130 264
+        C 85 278, 35 282, -10 285
+    "
+    fill="none"
+    stroke="#e8f3d5"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-dasharray="0.045 0.12"
+    opacity="0.7"
+/>
 
-                <path class="intuition-river-flow intuition-river-flow-2"
-                      d="M410 140
-                         C380 153, 350 160, 320 166
-                         C285 173, 260 184, 245 198
-                         C220 218, 185 232, 145 243
-                         C100 255, 50 263, -10 267"
-                      fill="none"
-                      stroke="#e7f3d4"
-                      stroke-width="3"
-                      stroke-linecap="round"
-                      stroke-dasharray="1 24"/>
-
-            </g>
+<path
+    class="intuition-river-flow intuition-river-flow-2"
+    pathLength="1"
+    d="
+        M 375 132
+        C 395 145, 408 155, 388 166
+        C 360 179, 330 179, 300 193
+        C 272 207, 252 220, 222 234
+        C 185 251, 145 263, 100 275
+    "
+    fill="none"
+    stroke="#fff1bd"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-dasharray="0.025 0.16"
+    opacity="0.55"
+/>
 
         </svg>
     `;
