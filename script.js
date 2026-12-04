@@ -515,47 +515,7 @@ if (flowerNumber === 2) {
                      rx="95" ry="85"
                      fill="url(#intuitionGlow)"/>
 <!-- Світлові відблиски на поверхні струмка -->
-<g clip-path="url(#intuitionRiver)">
 
-    <!-- М'яке світіння -->
-    <path
-        class="river-glow-flow"
-        d="
-            M 390 112
-            C 390 130, 430 135, 415 151
-            C 400 166, 350 155, 340 171
-            C 330 185, 410 181, 423 195
-            C 430 209, 365 224, 325 236
-            C 285 248, 240 250, 190 245
-        "
-        fill="none"
-        stroke="#e6f0c9"
-        stroke-width="9"
-        stroke-linecap="round"
-        stroke-dasharray="0.045 0.14"
-        opacity="0.28"
-    />
-
-    <!-- Основні мерехтливі відблиски -->
-    <path
-        class="river-light-flow"
-        d="
-            M 390 112
-            C 390 130, 430 135, 415 151
-            C 400 166, 350 155, 340 171
-            C 330 185, 410 181, 423 195
-            C 430 209, 365 224, 325 236
-            C 285 248, 240 250, 190 245
-        "
-        fill="none"
-        stroke="#fff4c5"
-        stroke-width="2.2"
-        stroke-linecap="round"
-        stroke-dasharray="0.035 0.16"
-        opacity="0.8"
-    />
-
-</g>
         </svg>
     `;
     
