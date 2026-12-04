@@ -984,29 +984,23 @@ body {
 /* =================================
    ФІНАЛЬНА СЦЕНА КВІТКИ
 ================================= */
+/* Контейнер фотографії та її анімації */
 
-.flower-scene {
-    position: fixed;
+.flower-frame {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+    isolation: isolate;
+}
+
+/* Ефекти обмежені розміром фотографії */
+
+.flower-effects {
+    position: absolute;
     inset: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
+    z-index: 3;
+    pointer-events: none;
     overflow: hidden;
-
-    background:
-        linear-gradient(
-            rgba(2, 15, 14, 0.55),
-            rgba(2, 15, 14, 0.55)
-        ),
-        url("forest.png");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    z-index: 100;
 }
 
 .flower-scene[hidden] {
