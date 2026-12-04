@@ -1945,3 +1945,63 @@ body {
 .flower-effect-2::after {
     content: none !important;
 }
+/* =================================
+   ІНТУЇЦІЯ: СВІТЛО І РУХ ВОДИ
+================================= */
+
+.flower-frame {
+    line-height: 0;
+}
+
+#flowerImage {
+    display: block;
+}
+
+.flower-effect-2 .intuition-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Дихання світла квітки */
+
+.flower-effect-2 .intuition-flower-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: flowerRadiance 6s ease-in-out infinite;
+}
+
+@keyframes flowerRadiance {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.65);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+}
+
+/* Вода рухається від глибини до глядача */
+
+.flower-effect-2 .intuition-river-flow {
+    animation: riverFlow 5s linear infinite;
+}
+
+.flower-effect-2 .intuition-river-flow-2 {
+    animation: riverFlow 7s linear infinite;
+    animation-delay: -3s;
+    opacity: 0.65;
+}
+
+@keyframes riverFlow {
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: -84;
+    }
+}
