@@ -1012,7 +1012,24 @@ body {
             transparent 100%
         );
 }
+/* Ледь помітне світло в просторі навколо квітки */
 
+.flower-frame::before {
+    content: "";
+    position: absolute;
+    inset: -8%;
+
+    background:
+        radial-gradient(
+            ellipse at 42% 40%,
+            rgba(205, 190, 115, 0.12),
+            transparent 48%
+        );
+
+    filter: blur(35px);
+    z-index: -1;
+    pointer-events: none;
+}
 /* Ефекти обмежені розміром фотографії */
 
 .flower-effects {
