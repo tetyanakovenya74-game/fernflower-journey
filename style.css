@@ -1987,21 +1987,24 @@ body {
 
 /* Вода рухається від глибини до глядача */
 
+/* Відблиски рухаються від глибини до глядача */
+
 .flower-effect-2 .intuition-river-flow {
-    animation: riverFlow 5s linear infinite;
+    animation: riverFlow 7s linear infinite;
 }
 
 .flower-effect-2 .intuition-river-flow-2 {
-    animation: riverFlow 7s linear infinite;
-    animation-delay: -3s;
-    opacity: 0.65;
+    animation: riverFlow 10s linear infinite;
+    animation-delay: -4s;
 }
 
 @keyframes riverFlow {
     from {
         stroke-dashoffset: 0;
     }
+
     to {
-        stroke-dashoffset: -84;
+        stroke-dashoffset: -1;
     }
+}
 }
