@@ -518,27 +518,7 @@ if (flowerNumber === 2) {
             <!-- Рух світлових відблисків усередині струмка -->
        <!-- Рухомі відблиски вздовж справжнього русла -->
 
-<path
-    class="intuition-river-flow"
-    pathLength="1"
-    d="
-        M 385 126
-        C 405 143, 420 151, 397 163
-        C 370 174, 335 171, 310 184
-        C 282 198, 270 211, 242 225
-        C 210 242, 175 250, 130 264
-        C 85 278, 35 282, -10 285
-    "
-    fill="none"
-    stroke="#e8f3d5"
-    stroke-width="3"
-    stroke-linecap="round"
-    stroke-dasharray="0.045 0.12"
-    opacity="0.7"
-/>
 
-<path
-    class="intuition-river-flow intuition-river-flow-2"
     pathLength="1"
     d="
         M 375 132
