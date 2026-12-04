@@ -546,7 +546,7 @@ if (flowerNumber === 2) {
 
         </svg>
     `;
-    `;
+    
 }
 
     flowerImage.style.opacity = "0";
