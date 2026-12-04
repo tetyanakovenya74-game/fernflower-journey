@@ -1991,3 +1991,24 @@ body {
 
 
 }
+/* =================================
+   ІНТУЇЦІЯ: СВІТЛО В СТРУМКУ
+================================= */
+
+.flower-effect-2 .river-glow-flow {
+    animation: riverLightMovement 8s linear infinite;
+}
+
+.flower-effect-2 .river-light-flow {
+    animation: riverLightMovement 6s linear infinite;
+}
+
+@keyframes riverLightMovement {
+    from {
+        stroke-dashoffset: 0;
+    }
+
+    to {
+        stroke-dashoffset: -1;
+    }
+}
