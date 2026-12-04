@@ -986,11 +986,31 @@ body {
 ================================= */
 /* Контейнер фотографії та її анімації */
 
+/* Фотографія, вписана в простір лісу */
+
 .flower-frame {
     position: relative;
     display: inline-block;
     line-height: 0;
     isolation: isolate;
+
+    -webkit-mask-image:
+        radial-gradient(
+            ellipse 95% 92% at 50% 50%,
+            #000 70%,
+            rgba(0, 0, 0, 0.92) 82%,
+            rgba(0, 0, 0, 0.55) 92%,
+            transparent 100%
+        );
+
+    mask-image:
+        radial-gradient(
+            ellipse 95% 92% at 50% 50%,
+            #000 70%,
+            rgba(0, 0, 0, 0.92) 82%,
+            rgba(0, 0, 0, 0.55) 92%,
+            transparent 100%
+        );
 }
 
 /* Ефекти обмежені розміром фотографії */
