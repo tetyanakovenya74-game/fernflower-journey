@@ -506,7 +506,10 @@ if (flowerNumber === 2) {
                     <stop offset="45%" stop-color="#fff5c5" stop-opacity="0.8"/>
                     <stop offset="100%" stop-color="#c4e6e8" stop-opacity="0"/>
                 </linearGradient>
-
+<!-- М'яке мерехтіння води -->
+<filter id="riverShimmer">
+    <feGaussianBlur stdDeviation="3"/>
+</filter>
             </defs>
 
             <!-- Світло, що народжується в квітці -->
