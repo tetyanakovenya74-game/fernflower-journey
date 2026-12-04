@@ -517,8 +517,45 @@ if (flowerNumber === 2) {
                      cx="205" cy="80"
                      rx="95" ry="85"
                      fill="url(#intuitionGlow)"/>
-<!-- Світлові відблиски на поверхні струмка -->
+<!-- Світло квітки, що відбивається у воді -->
+<g clip-path="url(#intuitionRiver)">
 
+    <ellipse rx="13" ry="3"
+             fill="#fff3c5"
+             opacity="0.65"
+             filter="url(#riverShimmer)">
+        <animateMotion
+            dur="7s"
+            repeatCount="indefinite"
+            rotate="auto"
+            path="M 375,125 C 420,145 385,160 350,174 C 315,190 390,205 355,224 C 320,244 270,260 210,270"/>
+    </ellipse>
+
+    <ellipse rx="8" ry="2.5"
+             fill="#e4f3e8"
+             opacity="0.55"
+             filter="url(#riverShimmer)">
+        <animateMotion
+            dur="9s"
+            begin="-4s"
+            repeatCount="indefinite"
+            rotate="auto"
+            path="M 375,125 C 420,145 385,160 350,174 C 315,190 390,205 355,224 C 320,244 270,260 210,270"/>
+    </ellipse>
+
+    <ellipse rx="5" ry="2"
+             fill="#fff8dc"
+             opacity="0.7"
+             filter="url(#riverShimmer)">
+        <animateMotion
+            dur="6s"
+            begin="-2s"
+            repeatCount="indefinite"
+            rotate="auto"
+            path="M 375,125 C 420,145 385,160 350,174 C 315,190 390,205 355,224 C 320,244 270,260 210,270"/>
+    </ellipse>
+
+</g>
         </svg>
     `;
     
