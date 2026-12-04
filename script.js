@@ -465,30 +465,87 @@ chooseFlowerButton.addEventListener("click", () => {
 if (flowerNumber === 2) {
     flowerEffects.innerHTML = `
        
-        <div class="intuition-mist intuition-mist-back"></div>
+            <div class="intuition-mist intuition-mist-back"></div>
         <div class="intuition-mist intuition-mist-front"></div>
-        <div class="intuition-light"></div>
 
-        <svg class="intuition-svg" xmlns="http://www.w3.org/2000/svg">
-            <filter id="waterDistortion">
-                <feTurbulence
-                    type="fractalNoise"
-                    baseFrequency="0.012 0.045"
-                    numOctaves="2"
-                    seed="8">
-                    <animate
-                        attributeName="baseFrequency"
-                        dur="8s"
-                        values="0.012 0.045; 0.018 0.07; 0.012 0.045"
-                        repeatCount="indefinite"/>
-                </feTurbulence>
-                <feDisplacementMap
-                    in="SourceGraphic"
-                    scale="22"
-                    xChannelSelector="R"
-                    yChannelSelector="G"/>
-            </filter>
+        <svg class="intuition-svg"
+             viewBox="0 0 497 279"
+             preserveAspectRatio="none"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+
+                <!-- Обмеження ефектів ділянкою струмка -->
+                <clipPath id="intuitionRiver">
+                    <path d="
+                        M 355 112
+                        C 375 112, 390 126, 410 137
+                        C 445 145, 480 146, 510 162
+                        L 510 290
+                        L -10 290
+                        L -10 235
+                        C 45 232, 90 220, 135 210
+                        C 180 200, 205 185, 235 174
+                        C 275 163, 320 165, 350 145
+                        C 365 135, 365 122, 355 112
+                        Z
+                    "/>
+                </clipPath>
+
+                <!-- М'яке світло квітки -->
+                <radialGradient id="intuitionGlow">
+                    <stop offset="0%" stop-color="#fff6c9" stop-opacity="0.8"/>
+                    <stop offset="30%" stop-color="#ffe9a0" stop-opacity="0.3"/>
+                    <stop offset="65%" stop-color="#e8d99b" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="#fff0b0" stop-opacity="0"/>
+                </radialGradient>
+
+                <!-- Відблиски на воді -->
+                <linearGradient id="riverLight">
+                    <stop offset="0%" stop-color="#d5e9dc" stop-opacity="0"/>
+                    <stop offset="45%" stop-color="#fff5c5" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#c4e6e8" stop-opacity="0"/>
+                </linearGradient>
+
+            </defs>
+
+            <!-- Світло, що народжується в квітці -->
+            <ellipse class="intuition-flower-glow"
+                     cx="205" cy="80"
+                     rx="95" ry="85"
+                     fill="url(#intuitionGlow)"/>
+
+            <!-- Рух світлових відблисків усередині струмка -->
+            <g clip-path="url(#intuitionRiver)">
+
+                <path class="intuition-river-flow"
+                      d="M390 124
+                         C370 145, 335 153, 300 160
+                         C260 166, 240 174, 225 188
+                         C205 205, 180 216, 145 226
+                         C105 239, 55 250, -10 255"
+                      fill="none"
+                      stroke="url(#riverLight)"
+                      stroke-width="9"
+                      stroke-linecap="round"
+                      stroke-dasharray="2 19"/>
+
+                <path class="intuition-river-flow intuition-river-flow-2"
+                      d="M410 140
+                         C380 153, 350 160, 320 166
+                         C285 173, 260 184, 245 198
+                         C220 218, 185 232, 145 243
+                         C100 255, 50 263, -10 267"
+                      fill="none"
+                      stroke="#e7f3d4"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-dasharray="1 24"/>
+
+            </g>
+
         </svg>
+    `;
     `;
 }
 
