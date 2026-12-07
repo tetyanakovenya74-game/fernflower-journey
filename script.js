@@ -570,15 +570,44 @@ if (flowerNumber === 2) {
     flowerEffects.dataset.flower = flowerNumber;
 
     /* Завантажуємо зображення */
-    flowerImage.onload = () => {
+   flowerImage.onload = () => {
 
-        flowerImage.className = "flower-appearing flower-breathing";
+    flowerImage.className = "flower-appearing flower-breathing";
 
-        flowerEffects.classList.add("flower-effect-" + flowerNumber);
+    flowerEffects.classList.add("flower-effect-" + flowerNumber);
 
-        flowerImage.style.opacity = "";
+    flowerImage.style.opacity = "";
 
-    };
+    /* Рухомий рядок запитань */
+
+    const questionTicker = document.getElementById("flowerQuestionTicker");
+
+    if (questionTicker) {
+
+        questionTicker.hidden = true;
+        questionTicker.classList.remove("moving");
+
+        /* 2 секунди на появу квітки + 3 секунди споглядання */
+
+        setTimeout(() => {
+
+            questionTicker.hidden = false;
+            questionTicker.classList.add("moving");
+
+        }, 5000);
+
+        /* Приховуємо рядок після трьох проходів */
+
+        questionTicker.addEventListener("animationend", () => {
+
+            questionTicker.hidden = true;
+            questionTicker.classList.remove("moving");
+
+        }, { once: true });
+
+    }
+
+};
 
     flowerImage.onerror = () => {
 
