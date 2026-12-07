@@ -2084,7 +2084,7 @@ body {
 
     color: #eee2b5;
     font-family: "Rutenia", serif;
-    font-size: clamp(22px, 2.5vw, 34px);
+ font-size: clamp(26px, 3vw, 40px);
     letter-spacing: 0.04em;
 
     text-shadow:
@@ -2101,7 +2101,7 @@ body {
     opacity: 0.8;
 }
 
-font-size: clamp(22px, 2.5vw, 34px);
+font-size: clamp(26px, 3vw, 40px);
 @keyframes flowerQuestionsMove {
     from {
         transform: translateX(100vw);
@@ -2117,7 +2117,7 @@ font-size: clamp(22px, 2.5vw, 34px);
 @media (max-width: 600px) {
     .flower-question-ticker {
         top: 12%;
-        font-size: 19px;
+        font-size: 1font-size: 23px;9px;
     }
 
     .flower-question-ticker span {
