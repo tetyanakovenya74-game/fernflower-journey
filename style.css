@@ -2068,3 +2068,62 @@ body {
         stroke-dashoffset: -1;
     }
 }
+/* =================================
+   РУХОМИЙ РЯДОК ЗАПИТАНЬ НАД КВІТКОЮ
+================================= */
+
+.flower-question-ticker {
+    position: absolute;
+    top: 13%;
+    left: 0;
+
+    z-index: 20;
+
+    width: max-content;
+    white-space: nowrap;
+
+    color: #eee2b5;
+    font-family: "Rutenia", serif;
+    font-size: clamp(22px, 2.5vw, 34px);
+    letter-spacing: 0.04em;
+
+    text-shadow:
+        0 0 8px rgba(245, 225, 165, 0.65),
+        0 0 20px rgba(220, 200, 135, 0.35);
+
+    pointer-events: none;
+}
+
+.flower-question-ticker span {
+    display: inline-block;
+    margin: 0 35px;
+    color: #d9c78b;
+    opacity: 0.8;
+}
+
+.flower-question-ticker.moving {
+    animation: flowerQuestionsMove 3s linear 3;
+}
+
+@keyframes flowerQuestionsMove {
+    from {
+        transform: translateX(100vw);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* Менший текст на телефонах */
+
+@media (max-width: 600px) {
+    .flower-question-ticker {
+        top: 12%;
+        font-size: 19px;
+    }
+
+    .flower-question-ticker span {
+        margin: 0 20px;
+    }
+}
