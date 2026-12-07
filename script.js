@@ -445,8 +445,9 @@ chooseFlowerButton.addEventListener("click", () => {
     if (flowerChosen || !selectedAnswer) return;
 
     flowerChosen = true;
-
-    const flowerNumber = 2;
+const availableFlowers = flowersByAnswer[selectedAnswer];
+const randomIndex = Math.floor(Math.random() * availableFlowers.length);
+const flowerNumber = availableFlowers[randomIndex];
     const flowerFile = String(flowerNumber).padStart(2, "0") + ".jpg";
 
     /* Переходимо до фінальної сцени */
