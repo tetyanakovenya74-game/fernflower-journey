@@ -2072,19 +2072,23 @@ body {
    РУХОМИЙ РЯДОК ЗАПИТАНЬ НАД КВІТКОЮ
 ================================= */
 
+/* =================================
+   РУХОМИЙ РЯДОК ЗАПИТАНЬ
+================================= */
+
 .flower-question-ticker {
     position: absolute;
     top: 13%;
     left: 0;
-
     z-index: 20;
 
+    display: block;
     width: max-content;
     white-space: nowrap;
 
     color: #eee2b5;
     font-family: "Rutenia", serif;
- font-size: clamp(26px, 3vw, 40px);
+    font-size: clamp(26px, 3vw, 40px);
     letter-spacing: 0.04em;
 
     text-shadow:
@@ -2092,6 +2096,7 @@ body {
         0 0 20px rgba(220, 200, 135, 0.35);
 
     pointer-events: none;
+    will-change: transform;
 }
 
 .flower-question-ticker span {
@@ -2101,7 +2106,10 @@ body {
     opacity: 0.8;
 }
 
-font-size: clamp(26px, 3vw, 40px);
+.flower-question-ticker.moving {
+    animation: flowerQuestionsMove 6s linear 3;
+}
+
 @keyframes flowerQuestionsMove {
     from {
         transform: translateX(100vw);
@@ -2109,6 +2117,17 @@ font-size: clamp(26px, 3vw, 40px);
 
     to {
         transform: translateX(-100%);
+    }
+}
+
+@media (max-width: 600px) {
+    .flower-question-ticker {
+        top: 12%;
+        font-size: 23px;
+    }
+
+    .flower-question-ticker span {
+        margin: 0 20px;
     }
 }
 
