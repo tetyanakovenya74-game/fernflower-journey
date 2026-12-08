@@ -2107,7 +2107,7 @@ body {
 }
 
 .flower-question-ticker.moving {
-    animation: flowerQuestionsMove 6s linear 3;
+    animation: flowerQuestionsMove 12s linear 3;
 }
 
 @keyframes flowerQuestionsMove {
