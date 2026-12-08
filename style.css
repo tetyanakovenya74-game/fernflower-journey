@@ -2086,51 +2086,29 @@ body {
     width: max-content;
     white-space: nowrap;
 
-    color: #eee2b5;
+    color: #fff0c5;
     font-family: "Rutenia", serif;
     font-size: clamp(26px, 3vw, 40px);
     letter-spacing: 0.04em;
 
+    padding: 10px 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(5, 15, 14, 0.82) 12%,
+        rgba(5, 15, 14, 0.82) 88%,
+        transparent
+    );
+
     text-shadow:
-        0 0 8px rgba(245, 225, 165, 0.65),
-        0 0 20px rgba(220, 200, 135, 0.35);
+        0 0 3px #101b16,
+        0 0 9px rgba(255, 238, 185, 0.8),
+        0 0 20px rgba(220, 200, 135, 0.5);
 
     pointer-events: none;
     will-change: transform;
 }
-
-.flower-question-ticker span {
-    display: inline-block;
-    margin: 0 35px;
-    color: #d9c78b;
-    opacity: 0.8;
-}
-
-.flower-question-ticker.moving {
-    animation: flowerQuestionsMove 12s linear 3;
-}
-
-@keyframes flowerQuestionsMove {
-    from {
-        transform: translateX(100vw);
-    }
-
-    to {
-        transform: translateX(-100%);
-    }
-}
-
-@media (max-width: 600px) {
-    .flower-question-ticker {
-        top: 12%;
-        font-size: 23px;
-    }
-
-    .flower-question-ticker span {
-        margin: 0 20px;
-    }
-}
-
 /* Менший текст на телефонах */
 
 @media (max-width: 600px) {
