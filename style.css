@@ -1018,10 +1018,10 @@ body {
     position: relative;
     z-index: 2;
 
-    width: auto;
-    height: 70vh;
-    max-width: 88vw;
-    max-height: 80vh;
+   width: auto;
+height: 68vh;
+max-width: 88vw;
+max-height: 78vh;
 
     object-fit: contain;
 
