@@ -1882,24 +1882,25 @@ max-height: 78vh;
 ================================= */
 
 .flower-frame {
+.flower-frame {
     position: relative;
     display: inline-block;
     line-height: 0;
     isolation: isolate;
 
     -webkit-mask-image: radial-gradient(
-        ellipse 95% 92% at 50% 50%,
-        #000 70%,
-        rgba(0, 0, 0, 0.92) 82%,
-        rgba(0, 0, 0, 0.55) 92%,
+        ellipse 100% 96% at 50% 50%,
+        #000 55%,
+        rgba(0, 0, 0, 0.88) 72%,
+        rgba(0, 0, 0, 0.45) 88%,
         transparent 100%
     );
 
     mask-image: radial-gradient(
-        ellipse 95% 92% at 50% 50%,
-        #000 70%,
-        rgba(0, 0, 0, 0.92) 82%,
-        rgba(0, 0, 0, 0.55) 92%,
+        ellipse 100% 96% at 50% 50%,
+        #000 55%,
+        rgba(0, 0, 0, 0.88) 72%,
+        rgba(0, 0, 0, 0.45) 88%,
         transparent 100%
     );
 }
@@ -2008,7 +2009,7 @@ max-height: 78vh;
 @media (max-width: 600px) {
     .flower-question-ticker {
         top: 12%;
-        font-size: 1font-size: 23px;9px;
+        font-size: 23px;
     }
 
     .flower-question-ticker span {
