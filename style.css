@@ -2004,6 +2004,21 @@ max-height: 78vh;
     pointer-events: none;
     will-change: transform;
 }
+/* Рух рядка запитань, як на електронному табло */
+
+.flower-question-ticker.moving {
+    animation: flowerQuestionsScroll 12s linear 3;
+}
+
+@keyframes flowerQuestionsScroll {
+    from {
+        transform: translateX(100vw);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
 /* Менший текст на телефонах */
 
 @media (max-width: 600px) {
