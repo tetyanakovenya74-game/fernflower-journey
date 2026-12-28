@@ -596,15 +596,46 @@ if (flowerNumber === 2) {
 
         }, 5000);
 
-        /* Приховуємо рядок після трьох проходів */
+      /* Після завершення запитань починається поява водограю */
 
-        questionTicker.addEventListener("animationend", () => {
+questionTicker.addEventListener("animationend", () => {
 
-            questionTicker.hidden = true;
-            questionTicker.classList.remove("moving");
+    questionTicker.hidden = true;
+    questionTicker.classList.remove("moving");
 
-        }, { once: true });
+    const waterfallScene = document.getElementById("waterfallScene");
+    const waterfallSound = document.getElementById("waterfallSound");
 
+    if (waterfallScene) {
+
+        waterfallScene.hidden = false;
+
+        requestAnimationFrame(() => {
+            waterfallScene.classList.add("waterfall-visible");
+        });
+
+        flowerScene.classList.add("flower-fading");
+
+        if (waterfallSound) {
+            waterfallSound.currentTime = 0;
+
+            const soundPlay = waterfallSound.play();
+
+            if (soundPlay) {
+                soundPlay.catch(error => {
+                    console.log("Звук водограю не запустився:", error);
+                });
+            }
+        }
+
+        setTimeout(() => {
+            flowerScene.hidden = true;
+            flowerScene.classList.remove("flower-fading");
+        }, 6000);
+
+    }
+
+}, { once: true });
     }
 
 };
