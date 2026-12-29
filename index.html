@@ -12,7 +12,19 @@
 <body>
 
 <main id="introScene" class="scene">   
+<!-- ГОЛОСОВА ІНСТРУКЦІЯ -->
+<div id="instructionText" class="instruction-text">
+    <div class="instruction-line"></div>
+    <div class="instruction-line"></div>
+    <div class="instruction-line"></div>
+    <div class="instruction-line"></div>
+</div>
 
+<audio id="instructionSound" src="instruction-start-trimmed.m4a" preload="auto"></audio>
+
+<button id="instructionEnableButton" class="instruction-enable" hidden>
+    Увімкнути голосову інструкцію
+</button>
         <!-- КНОПКА ПОЧАТКУ -->
        <button id="startButton" class="start-button">
     <span>Стати на стежку</span>
