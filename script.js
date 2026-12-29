@@ -327,7 +327,101 @@ startButton.addEventListener(
     "click",
     startJourney
 );
+/* =========================================
+   ГОЛОСОВА ІНСТРУКЦІЯ
+========================================= */
 
+const instructionSound = document.getElementById("instructionSound");
+const instructionText = document.getElementById("instructionText");
+const instructionEnableButton = document.getElementById("instructionEnableButton");
+
+const instructionLines = [
+    "Знайди затишне місце",
+    "Візьми з собою склянку питної води",
+    "Сядь рівно з прямою, але не напруженою спиною",
+    "Приготуйся до мандрівки"
+];
+
+// Час початку кожної фрази в аудіо
+const instructionTimings = [
+    0,
+    3.0,
+    7.9,
+    12.5
+];
+
+function updateInstructionText() {
+    const currentTime = instructionSound.currentTime;
+
+    instructionLines.forEach((phrase, index) => {
+        const line = instructionText.children[index];
+
+        const startTime = instructionTimings[index];
+
+        const endTime = instructionTimings[index + 1] || instructionSound.duration;
+
+        const progress = Math.max(
+            0,
+            Math.min(1, (currentTime - startTime) / (endTime - startTime))
+        );
+
+        const visibleCharacters = Math.floor(
+            progress * phrase.length
+        );
+
+        line.textContent = phrase.slice(0, visibleCharacters);
+
+        if (visibleCharacters > 0) {
+            line.classList.add("visible");
+        }
+    });
+}
+
+let instructionTimer = null;
+
+function startInstruction() {
+    instructionSound.currentTime = 0;
+
+    instructionSound.play()
+        .then(() => {
+            instructionEnableButton.hidden = true;
+
+            if (instructionTimer) {
+                clearInterval(instructionTimer);
+            }
+
+            instructionTimer = setInterval(
+                updateInstructionText,
+                40
+            );
+        })
+        .catch((error) => {
+            console.log("Автоматичний запуск звуку заблоковано:", error);
+            instructionEnableButton.hidden = false;
+        });
+}
+
+// Якщо браузер заблокував автоматичний звук,
+// людина може запустити його одним натисканням.
+instructionEnableButton.addEventListener("click", () => {
+    startInstruction();
+});
+
+// Після завершення голосу показуємо весь текст
+instructionSound.addEventListener("ended", () => {
+    if (instructionTimer) {
+        clearInterval(instructionTimer);
+    }
+
+    instructionLines.forEach((phrase, index) => {
+        const line = instructionText.children[index];
+        line.textContent = phrase;
+        line.classList.add("visible");
+    });
+});
+
+// Спроба автоматичного запуску при відкритті сторінки
+startInstruction();
 /* =================================
    ВИБІР ВІДПОВІДІ
 ================================= */
