@@ -254,7 +254,8 @@ function playGroup3() {
    ========================================= */
 
 function startJourney() {
-
+// Прибираємо текст голосової інструкції
+instructionText.hidden = true;
 
     /*
        Кнопка зникає
