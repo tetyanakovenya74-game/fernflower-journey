@@ -4113,8 +4113,9 @@ max-height: 78vh;
 
 
 
+
 /* =================================
-   ЖИВИЙ РУХ ВОДОСПАДУ
+   ПЕРШИЙ РУХ ВОДОСПАДУ
 ================================= */
 
 .waterfall-movement {
@@ -4125,158 +4126,130 @@ max-height: 78vh;
     pointer-events: none;
 
     opacity: 0;
-    clip-path: polygon(
-        46% 36%,
-        69% 36%,
-        72% 48%,
-        72% 65%,
-        69% 100%,
-        20% 100%,
-        33% 78%,
-        41% 55%
-    );
-
     mix-blend-mode: screen;
-    transition: opacity 6s ease;
+
+    /* Обмежуємо рух точною маскою водоспаду */
+    -webkit-mask-image: url("waterfall-mask.png");
+    mask-image: url("waterfall-mask.png");
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    transition: opacity 5s ease;
 }
 
-/* М'які вертикальні потоки світла */
+/* Нерівномірні вертикальні потоки світла */
 
 .waterfall-movement::before {
     content: "";
     position: absolute;
-    inset: -25% -8%;
+    inset: -35% -5%;
 
     background:
         radial-gradient(
-            ellipse 8% 52% at 32% 42%,
-            rgba(255, 255, 255, 0.28),
+            ellipse 4% 38% at 18% 20%,
+            rgba(235, 248, 255, 0.42),
             transparent 75%
         ),
         radial-gradient(
-            ellipse 11% 60% at 49% 48%,
-            rgba(220, 245, 255, 0.25),
+            ellipse 7% 45% at 36% 35%,
+            rgba(220, 242, 255, 0.34),
             transparent 75%
         ),
         radial-gradient(
-            ellipse 7% 48% at 65% 40%,
+            ellipse 5% 40% at 55% 18%,
+            rgba(255, 255, 255, 0.38),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 8% 48% at 74% 30%,
+            rgba(220, 240, 255, 0.32),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 4% 35% at 88% 15%,
             rgba(255, 255, 255, 0.30),
-            transparent 75%
-        ),
-        radial-gradient(
-            ellipse 13% 55% at 78% 55%,
-            rgba(215, 235, 255, 0.18),
             transparent 75%
         );
 
-    filter: url(#waterFlowFilter) blur(2px);
+    filter: blur(5px);
 
-    animation: waterLightFalling 4.5s ease-in-out infinite;
+    animation: waterCurtain 5s linear infinite;
 }
 
-/* Рухливі відблиски на поверхні води */
+/* Дрібніші рухливі відблиски */
 
 .waterfall-movement::after {
     content: "";
     position: absolute;
-    inset: -20%;
+    inset: -20% -5%;
 
     background:
         radial-gradient(
-            ellipse 18% 35% at 42% 45%,
-            rgba(255, 255, 255, 0.20),
+            ellipse 3% 18% at 28% 35%,
+            rgba(255, 255, 255, 0.38),
             transparent 75%
         ),
         radial-gradient(
-            ellipse 14% 42% at 65% 60%,
-            rgba(220, 240, 255, 0.22),
+            ellipse 4% 22% at 48% 55%,
+            rgba(230, 248, 255, 0.32),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 3% 20% at 68% 25%,
+            rgba(255, 255, 255, 0.40),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 5% 24% at 82% 65%,
+            rgba(220, 240, 255, 0.30),
             transparent 75%
         );
 
-    filter: blur(12px);
+    filter: blur(8px);
 
-    animation: waterReflections 6s ease-in-out infinite alternate;
+    animation: waterGlints 3.5s ease-in-out infinite alternate;
 }
+
+/* Увімкнення руху разом із появою водограю */
 
 .waterfall-visible .waterfall-movement {
     opacity: 1;
 }
 
-/* Світло спускається разом із водою */
+/* Основні потоки падають униз */
 
-@keyframes waterLightFalling {
-    0% {
-        transform: translateY(-12%) scaleY(0.95);
-        opacity: 0.45;
+@keyframes waterCurtain {
+    from {
+        transform: translateY(-12%);
     }
 
-    50% {
-        transform: translateY(3%) scaleY(1.08);
-        opacity: 0.85;
-    }
-
-    100% {
-        transform: translateY(16%) scaleY(1.15);
-        opacity: 0.55;
+    to {
+        transform: translateY(12%);
     }
 }
 
-/* Відблиски змінюються нерівномірно */
+/* Відблиски рухаються з іншою швидкістю */
 
-@keyframes waterReflections {
+@keyframes waterGlints {
     0% {
-        transform: translateY(-5%) translateX(-2%) scale(0.95);
+        transform: translateY(-5%) translateX(-1%);
         opacity: 0.25;
     }
 
     50% {
-        transform: translateY(4%) translateX(2%) scale(1.08);
         opacity: 0.75;
     }
 
     100% {
-        transform: translateY(12%) translateX(-1%) scale(1);
+        transform: translateY(8%) translateX(1%);
         opacity: 0.4;
     }
 }
 
-    0% {
-        opacity: 0.25;
-        transform: translateY(-2%) scale(0.95);
-    }
-
-    50% {
-        opacity: 0.8;
-        transform: translateY(2%) scale(1.05);
-    }
-
-    100% {
-        opacity: 0.4;
-        transform: translateY(-1%) scale(1);
-    }
-}
-
-
-.waterfall-visible .waterfall-movement {
-    opacity: 1;
-}
-
-@keyframes waterfallFlow {
-    0% {
-        background-position: 0% 0%;
-        transform: translateY(-3%);
-    }
-
-    50% {
-        background-position: 0% 100%;
-        transform: translateY(2%);
-    }
-
-    100% {
-        background-position: 0% 0%;
-        transform: translateY(-3%);
-    }
-}
 
 /* Квітка поступово розчиняється */
 
